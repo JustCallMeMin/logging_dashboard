@@ -1,0 +1,10 @@
+# Ignore test output and temporary files
+test-output/
+*.tmp
+.DS_Store
+
+# Keep init script and docs
+!init-devkit.sh
+!INSTALL.md
+!README.md
+

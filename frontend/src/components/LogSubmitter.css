@@ -1,0 +1,70 @@
+.log-submitter {
+  background: #1a1f3a;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #2a2f4a;
+}
+
+.log-submitter h3 {
+  margin-bottom: 1rem;
+  color: #4fc3f7;
+  font-size: 1.1rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: #b0b0b0;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: #2a2f4a;
+  border: 1px solid #3a3f5a;
+  color: #e0e0e0;
+  padding: 0.6rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #4fc3f7;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.log-submitter button {
+  width: 100%;
+  background: #4fc3f7;
+  color: #0a0e27;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.log-submitter button:hover:not(:disabled) {
+  background: #29b6f6;
+}
+
+.log-submitter button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+

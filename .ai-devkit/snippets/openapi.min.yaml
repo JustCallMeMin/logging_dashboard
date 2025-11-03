@@ -1,0 +1,58 @@
+openapi: 3.0.3
+info: { title: Personal Blog API, version: 0.1.0 }
+paths:
+  /v1/posts:
+    get:
+      summary: List posts
+      responses:
+        "200":
+          description: OK
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Post" } } } }
+    post:
+      summary: Create post
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/CreatePost" } } }
+      responses:
+        "200":
+          description: Created
+          content: { application/json: { schema: { type: object, properties: { id: { type: integer, format: int64 } }, required: [id] } } }
+  /v1/posts/{id}:
+    get:
+      parameters: [{ in: path, name: id, required: true, schema: { type: integer, format: int64 } }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Post" } } } }
+        "404": { description: Not found }
+    put:
+      parameters: [{ in: path, name: id, required: true, schema: { type: integer, format: int64 } }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/UpdatePost" } } }
+      responses:
+        "200": { description: Updated }
+    delete:
+      parameters: [{ in: path, name: id, required: true, schema: { type: integer, format: int64 } }]
+      responses:
+        "200": { description: Deleted }
+components:
+  schemas:
+    Post:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        title: { type: string }
+        body: { type: string }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+      required: [id, title, body, created_at, updated_at]
+    CreatePost:
+      type: object
+      properties:
+        title: { type: string, minLength: 1 }
+        body: { type: string, minLength: 1 }
+      required: [title, body]
+    UpdatePost:
+      type: object
+      properties:
+        title: { type: string }
+        body: { type: string }

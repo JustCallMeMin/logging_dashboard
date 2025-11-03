@@ -1,0 +1,175 @@
+openapi: 3.0.3
+info:
+  title: Logging Dashboard API
+  version: 1.0.0
+  description: Real-time logging dashboard microservice with WebSocket streaming
+
+paths:
+  /api/v1/logs:
+    post:
+      summary: Submit log entry
+      operationId: submitLog
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LogEntryRequest'
+      responses:
+        '201':
+          description: Log entry created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogEntryResponse'
+        '422':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/v1/logs/stream:
+    get:
+      summary: Stream logs via WebSocket
+      operationId: streamLogs
+      parameters:
+        - name: service
+          in: query
+          schema:
+            type: string
+          description: Filter logs by service name
+        - name: level
+          in: query
+          schema:
+            type: string
+            enum: [debug, info, warn, error]
+          description: Filter logs by level
+      responses:
+        '101':
+          description: Switching protocols to WebSocket
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/v1/logs/stats:
+    get:
+      summary: Get log statistics
+      operationId: getStats
+      parameters:
+        - name: timeframe
+          in: query
+          schema:
+            type: string
+            enum: [1h, 6h, 24h, 7d]
+            default: 1h
+      responses:
+        '200':
+          description: Statistics retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogStats'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    LogEntryRequest:
+      type: object
+      required:
+        - level
+        - service
+        - message
+      properties:
+        level:
+          type: string
+          enum: [debug, info, warn, error]
+        service:
+          type: string
+          minLength: 1
+          maxLength: 100
+        message:
+          type: string
+          minLength: 1
+          maxLength: 10000
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+
+    LogEntryResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        level:
+          type: string
+          enum: [debug, info, warn, error]
+        service:
+          type: string
+        message:
+          type: string
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+
+    LogStats:
+      type: object
+      properties:
+        total_logs:
+          type: integer
+        by_level:
+          type: object
+          additionalProperties:
+            type: integer
+        by_service:
+          type: object
+          additionalProperties:
+            type: integer
+        error_rate:
+          type: number
+          format: float
+        time_range:
+          type: object
+          properties:
+            from:
+              type: string
+              format: date-time
+            to:
+              type: string
+              format: date-time
+
+    Error:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - code
+            - message
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+
